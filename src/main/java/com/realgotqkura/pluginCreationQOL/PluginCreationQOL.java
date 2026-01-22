@@ -1,17 +1,73 @@
 package com.realgotqkura.pluginCreationQOL;
 
+import org.bukkit.Bukkit;
+import org.bukkit.GameMode;
+import org.bukkit.World;
+import org.bukkit.WorldType;
+import org.bukkit.block.Biome;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitRunnable;
 
-public final class PluginCreationQOL extends JavaPlugin {
+import java.util.logging.Level;
+
+public final class PluginCreationQOL extends JavaPlugin implements Listener {
+
+    /**
+     * Features:
+     *
+     * 1. Slime Remover
+     * 2. Creative mode for ops on reload and join
+     */
 
     @Override
     public void onEnable() {
-        // Plugin startup logic
+        Bukkit.getLogger().log(Level.INFO, "Enabling PluginCreationQOL");
 
+        this.getServer().getPluginManager().registerEvents(this, this);
+
+        new BukkitRunnable(){
+
+            @Override
+            public void run() {
+                for(Player player : Bukkit.getOnlinePlayers()){
+                    if(player.isOp()) {
+                        player.setGameMode(GameMode.CREATIVE);
+                        player.getWorld().setTime(3000);
+                        player.getWorld().setWeatherDuration(0);
+                        player.getWorld().setStorm(false);
+                    }
+                }
+
+                cancel();
+            }
+
+        }.runTaskLater(this, 5);
     }
 
     @Override
     public void onDisable() {
-        // Plugin shutdown logic
+        Bukkit.getLogger().log(Level.INFO, "Disabling PluginCreationQOL");
+    }
+
+
+    @EventHandler
+    public void fkingSlimeDie(CreatureSpawnEvent event){
+        if(!event.getLocation().isWorldLoaded()) return;
+
+        World world = event.getLocation().getWorld();
+
+        if(world.getWorldType() == WorldType.FLAT){
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void join(PlayerJoinEvent event){
+        if(event.getPlayer().isOp()) event.getPlayer().setGameMode(GameMode.CREATIVE);
     }
 }
