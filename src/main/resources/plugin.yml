@@ -1,0 +1,4 @@
+name: PluginCreationQOL
+version: '1.0-SNAPSHOT'
+main: com.realgotqkura.pluginCreationQOL.PluginCreationQOL
+api-version: '1.21'
