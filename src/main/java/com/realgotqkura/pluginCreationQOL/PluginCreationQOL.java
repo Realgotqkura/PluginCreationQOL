@@ -5,10 +5,12 @@ import org.bukkit.GameMode;
 import org.bukkit.World;
 import org.bukkit.WorldType;
 import org.bukkit.block.Biome;
+import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -61,7 +63,7 @@ public final class PluginCreationQOL extends JavaPlugin implements Listener {
 
         World world = event.getLocation().getWorld();
 
-        if(world.getWorldType() == WorldType.FLAT){
+        if(world.getWorldType() == WorldType.FLAT && event.getEntityType() == EntityType.SLIME){
             event.setCancelled(true);
         }
     }
@@ -69,5 +71,11 @@ public final class PluginCreationQOL extends JavaPlugin implements Listener {
     @EventHandler
     public void join(PlayerJoinEvent event){
         if(event.getPlayer().isOp()) event.getPlayer().setGameMode(GameMode.CREATIVE);
+    }
+
+
+    @EventHandler
+    public void stopHunger(PlayerInteractEvent event){
+        if(event.getPlayer().isOp()) event.getPlayer().setFoodLevel(20);
     }
 }
