@@ -1,9 +1,6 @@
 package com.realgotqkura.pluginCreationQOL;
 
-import org.bukkit.Bukkit;
-import org.bukkit.GameMode;
-import org.bukkit.World;
-import org.bukkit.WorldType;
+import org.bukkit.*;
 import org.bukkit.block.Biome;
 import org.bukkit.entity.EntityType;
 import org.bukkit.entity.Player;
@@ -42,9 +39,9 @@ public final class PluginCreationQOL extends JavaPlugin implements Listener {
                         player.getWorld().setTime(3000);
                         player.getWorld().setWeatherDuration(0);
                         player.getWorld().setStorm(false);
+                        player.getWorld().setGameRule(GameRule.DO_DAYLIGHT_CYCLE, false);
                     }
                 }
-
                 cancel();
             }
 
