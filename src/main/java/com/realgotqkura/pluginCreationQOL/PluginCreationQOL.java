@@ -22,12 +22,17 @@ public final class PluginCreationQOL extends JavaPlugin implements Listener {
      * 1. Slime Remover
      * 2. Creative mode for ops on reload and join
      */
+    public static PluginCreationQOL instance;
 
     @Override
     public void onEnable() {
+        this.saveDefaultConfig();
+        instance = this;
         Bukkit.getLogger().log(Level.INFO, "Enabling PluginCreationQOL");
 
         this.getServer().getPluginManager().registerEvents(this, this);
+        this.getCommand("plugin_qol_settings").setExecutor(new QOLCommand());
+        this.getCommand("plugin_qol_settings").setTabCompleter(new QOLCMDTabComp());
 
         new BukkitRunnable(){
 
@@ -57,6 +62,11 @@ public final class PluginCreationQOL extends JavaPlugin implements Listener {
     @EventHandler
     public void fkingSlimeDie(CreatureSpawnEvent event){
         if(!event.getLocation().isWorldLoaded()) return;
+
+        if(this.getConfig().getBoolean("settings.disableMobSpawning")){
+            event.setCancelled(true);
+            return;
+        }
 
         World world = event.getLocation().getWorld();
 

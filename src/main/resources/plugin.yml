@@ -3,3 +3,8 @@ version: '1.1'
 main: com.realgotqkura.pluginCreationQOL.PluginCreationQOL
 api-version: '1.21'
 author: Realgotqkura
+
+commands:
+  plugin_qol_settings:
+    description: A settings command for the PluginCreationQOL
+    permission: PluginQOL.op
